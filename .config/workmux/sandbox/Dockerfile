@@ -1,4 +1,4 @@
-FROM debian:bookworm-slim
+FROM ubuntu:24.04
 
 # util-linux provides `setpriv`, which we use to drop privileges in deny mode.
 # Unlike `gosu`, setpriv lets us explicitly set supplementary groups so that
@@ -18,6 +18,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     poppler-utils \
     tesseract-ocr \
     tesseract-ocr-deu \
+    ghostscript \
+    jbig2 \
     pandoc \
     python3 \
     python3-pip \
@@ -48,7 +50,8 @@ RUN python3 -m pip download --no-cache-dir --only-binary=:all: --dest /opt/pip-w
     numpy \
     pandas \
     openpyxl \
-    && python3 -m pip install --break-system-packages --no-index /opt/pip-wheels/*.whl \
+    && python3 -m pip install --break-system-packages --ignore-installed \
+       --no-index /opt/pip-wheels/*.whl \
     && rm -rf /opt/pip-wheels
 
 # Workmux mounts the active worktree at runtime. Keep the image free of a
