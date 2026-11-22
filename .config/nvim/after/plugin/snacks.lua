@@ -11,7 +11,7 @@ require('snacks').setup({ image = {
         -- render the image in a floating window
         -- only used if `opts.inline` is disabled
         float = true,
-        max_width = 80,
+        max_width = 79,
         max_height = 40,
         -- Set to `true`, to conceal the image text when rendering inline.
         -- (experimental)

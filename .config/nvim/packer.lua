@@ -17,7 +17,6 @@ return require('packer').startup(function(use)
 		run = ':TSUpdate'
 
 	}
-	use { 'nvim-lua/plenary.nvim' }    -- required by harpoon below and telescope above
 	use {   -- quick access for selected files
         'theprimeagen/harpoon',
         requires = { 'nvim-lua/plenary.nvim' }
