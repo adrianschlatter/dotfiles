@@ -112,7 +112,7 @@ export DO_NOT_TRACK=1
 # pi things
 # =============================================================================
 
-alias pibox='docker run --rm -it --mount type=bind,src="$PWD",dst=/workspace --mount type=bind,src="$HOME/.pi/agent",dst=/tmp/.pi/agent --mount type=bind,src="$HOME/stow/dotfiles/.config/agents/skills",dst=/tmp/.pi/agent/skills,readonly -e OPENAI_API_KEY -e HOME=/tmp -w /workspace worktainer:0.1.6 pi'
+alias pibox='docker run --rm -it --mount type=bind,src="$PWD",dst=/workspace --mount type=bind,src="$HOME/.pi/agent",dst=/tmp/.pi/agent --mount type=bind,src="$HOME/stow/dotfiles/.config/agents/skills",dst=/tmp/.pi/agent/skills,readonly -e OPENAI_API_KEY -e HOME=/tmp -w /workspace ghcr.io/adrianschlatter/worktainer:0.1.7 pi'
 
 
 # HISTORY
