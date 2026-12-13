@@ -1,3 +1,6 @@
+-- Compatibility work around:
+vim.tbl_islist = vim.tbl_islist or vim.islist
+
 -- Only required if you have packer configured as `opt`
 vim.cmd [[packadd packer.nvim]]
 
